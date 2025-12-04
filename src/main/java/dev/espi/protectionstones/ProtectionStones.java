@@ -28,6 +28,7 @@ import dev.espi.protectionstones.utils.RecipeUtil;
 import dev.espi.protectionstones.utils.upgrade.LegacyUpgrade;
 import dev.espi.protectionstones.utils.UUIDCache;
 import dev.espi.protectionstones.utils.WGUtils;
+import net.kyori.adventure.platform.bukkit.BukkitAudiences;
 import net.milkbowl.vault.economy.Economy;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.*;
@@ -88,6 +89,7 @@ public class ProtectionStones extends JavaPlugin {
     // luckperms integration
     private boolean luckPermsSupportEnabled = false;
     private LuckPerms luckPerms;
+    private BukkitAudiences audiences;
 
     private boolean placeholderAPISupportEnabled = false;
 
@@ -557,7 +559,7 @@ public class ProtectionStones extends JavaPlugin {
         plugin = this;
         configLocation = new File(this.getDataFolder() + "/config.toml");
         blockDataFolder = new File(this.getDataFolder() + "/blocks");
-
+        audiences = BukkitAudiences.create(this);
         // metrics (bStats)
         // https://bstats.org/plugin/bukkit/ProtectionStones/4071
         new Metrics(this, 4071);
@@ -659,6 +661,10 @@ public class ProtectionStones extends JavaPlugin {
             LegacyUpgrade.upgradeRegionsWithNegativeYValues();
 
         getLogger().info(ChatColor.WHITE + "ProtectionStones has successfully started!");
+    }
+
+    public BukkitAudiences getAudiences() {
+        return audiences;
     }
 
 }

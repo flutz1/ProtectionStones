@@ -15,10 +15,16 @@
 
 package dev.espi.protectionstones;
 
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.audience.Audiences;
+import net.kyori.adventure.platform.bukkit.BukkitAudiences;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -454,6 +460,14 @@ public enum PSL {
     public static boolean msg(CommandSender p, String str) {
         if (str != null && !str.isEmpty() && p != null) {
             p.sendMessage(str);
+            msg(p, MiniMessage.miniMessage().deserialize(str));
+        }
+        return true;
+    }
+    public static boolean msg(CommandSender p, Component component) {
+        if (component != null && p != null) {
+            Audience audience = ProtectionStones.getInstance().getAudiences().sender(p);
+            audience.sendMessage(component);
         }
         return true;
     }
